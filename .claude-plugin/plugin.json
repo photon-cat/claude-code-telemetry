@@ -1,0 +1,9 @@
+{
+  "name": "claude-telemetry",
+  "description": "Local telemetry for Claude Code — indexes all session transcripts, provides a web viewer, and optionally captures raw API traffic with thinking traces.",
+  "version": "0.2.0",
+  "author": {
+    "name": "delta"
+  },
+  "hooks": "./hooks/hooks.json"
+}

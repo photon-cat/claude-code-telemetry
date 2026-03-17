@@ -1,0 +1,6 @@
+node_modules/
+.next/
+viewer/.next/
+viewer/node_modules/
+*.log
+.DS_Store

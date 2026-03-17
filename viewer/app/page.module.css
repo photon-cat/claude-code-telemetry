@@ -1,0 +1,61 @@
+.page {
+  height: 100vh;
+  background: #1e1e1e;
+  color: #ccc;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading {
+  color: #555;
+  text-align: center;
+  padding: 60px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  background: #1a1a1a;
+  padding: 0 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: white;
+}
+
+.accent {
+  color: #58a6ff;
+}
+
+.stats {
+  margin-left: auto;
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: #888;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.stats strong {
+  color: #3fb950;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  background: #222;
+}
+
+.content {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+}

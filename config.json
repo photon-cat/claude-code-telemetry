@@ -1,0 +1,20 @@
+{
+  "api_proxy": {
+    "enabled": true,
+    "port": 9876,
+    "log_request_bodies": true,
+    "log_response_bodies": true,
+    "log_thinking_traces": true,
+    "log_tool_calls": true,
+    "log_signatures": true,
+    "redact_auth_headers": true
+  },
+  "hooks": {
+    "log_session_events": true,
+    "log_tool_events": true,
+    "snapshot_transcripts": true
+  },
+  "viewer": {
+    "port": 3456
+  }
+}

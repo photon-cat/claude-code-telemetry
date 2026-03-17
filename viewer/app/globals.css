@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --separator-border: rgba(128, 128, 128, 0.35);
+  --bg-body: #000000;
+  --bg-surface: #1e1e1e;
+  --bg-elevated: #2a2a2a;
+  --text-primary: #cccccc;
+  --text-secondary: #999999;
+  --text-muted: #666666;
+  --border: #333333;
+  --accent: #58a6ff;
+  --accent-green: #335533;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  font-family: -apple-system, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,452 @@
+/* Session list - card style like /resume */
+.sessionList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sessionCard {
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sessionCard:hover {
+  background: #252526;
+  border-color: #58a6ff;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.cardSlug {
+  font-size: 12px;
+  font-weight: 600;
+  color: #58a6ff;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.activeDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3fb950;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.cardMeta {
+  font-size: 11px;
+  color: #666;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.cardPrompt {
+  font-size: 13px;
+  color: #ccc;
+  margin-bottom: 6px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardStats {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.cardStatItem {
+  font-size: 11px;
+  color: #888;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.empty {
+  color: #555;
+  text-align: center;
+  padding: 40px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.badge_green { background: #0d2818; color: #3fb950; }
+.badge_blue { background: #0c2d6b; color: #58a6ff; }
+.badge_purple { background: #271052; color: #bc8cff; }
+.badge_yellow { background: #3b2607; color: #d29922; }
+.badge_red { background: #3d1012; color: #f85149; }
+.badge_orange { background: #3d2004; color: #f0883e; }
+
+/* Detail panel - full overlay */
+.detail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.detailInner {
+  width: 65%;
+  min-width: 600px;
+  height: 100vh;
+  background: #1a1a1a;
+  border-left: 1px solid #333;
+  overflow-y: auto;
+  padding: 20px;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.close {
+  position: sticky;
+  top: 0;
+  float: right;
+  cursor: pointer;
+  color: #888;
+  font-size: 22px;
+  background: #1a1a1a;
+  border: none;
+  padding: 4px 8px;
+  z-index: 10;
+}
+
+.close:hover { color: #ccc; }
+
+.detailTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #e0e0e0;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.detailMetrics {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.detailMetric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  background: #252526;
+  border: 1px solid #3a3a3a;
+  border-radius: 4px;
+}
+
+.detailValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: #58a6ff;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.detailLabel {
+  font-size: 11px;
+  color: #888;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.detailMeta {
+  color: #888;
+  font-size: 12px;
+  margin: 8px 0 16px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+/* Detail tabs */
+.detailTabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #333;
+}
+
+.detailTab {
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #888;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.detailTab:hover { color: #ccc; }
+
+.detailTabActive {
+  color: #58a6ff;
+  border-bottom-color: #58a6ff;
+}
+
+/* Conversation thread */
+.conversation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.msg {
+  border-radius: 4px;
+  padding: 8px 12px;
+  border-left: 3px solid #333;
+}
+
+.msg_user {
+  background: #0c1929;
+  border-left-color: #58a6ff;
+}
+
+.msg_assistant {
+  background: #0d1a0d;
+  border-left-color: #3fb950;
+}
+
+.msgHeader {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.msgTime {
+  font-size: 11px;
+  color: #666;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.msgTokens {
+  font-size: 11px;
+  color: #888;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.expandBtn {
+  font-size: 11px;
+  color: #58a6ff;
+  background: none;
+  border: 1px solid #333;
+  border-radius: 3px;
+  padding: 1px 8px;
+  cursor: pointer;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  margin-left: auto;
+}
+
+.expandBtn:hover {
+  background: #252526;
+}
+
+.userPrompt {
+  font-size: 13px;
+  color: #ccc;
+  line-height: 1.4;
+}
+
+/* Collapsed preview */
+.collapsedPreview {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.previewThinking {
+  color: #bc8cff;
+  font-size: 11px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.previewText {
+  color: #999;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 400px;
+}
+
+.previewTool {
+  display: inline-block;
+  padding: 1px 6px;
+  background: #3b2607;
+  color: #d29922;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+/* Expanded content blocks */
+.expandedContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.thinkingBlock {
+  background: #1a1520;
+  border-left: 3px solid #bc8cff;
+  padding: 10px 14px;
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #bc8cff;
+  border-radius: 0 4px 4px 0;
+  max-height: 400px;
+  overflow-y: auto;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.textBlock {
+  background: #0d1a0d;
+  border-left: 3px solid #3fb950;
+  padding: 10px 14px;
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #ccc;
+  border-radius: 0 4px 4px 0;
+  max-height: 500px;
+  overflow-y: auto;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.toolBlock {
+  background: #1a1a0d;
+  border-left: 3px solid #d29922;
+  padding: 8px 14px;
+  font-size: 12px;
+  border-radius: 0 4px 4px 0;
+}
+
+.toolName {
+  color: #d29922;
+  font-weight: 600;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.toolBlock pre {
+  color: #888;
+  margin-top: 4px;
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 11px;
+}
+
+/* Detail tabs */
+.detailTabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #333;
+}
+
+.detailTab {
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #888;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.detailTab:hover { color: #ccc; }
+
+.detailTabActive {
+  color: #58a6ff;
+  border-bottom-color: #58a6ff;
+}
+
+/* API calls table in detail panel */
+.apiTable {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+  font-size: 12px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+}
+
+.table th {
+  color: #888;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: #1a1a1a;
+}
+
+.table tbody tr { cursor: pointer; }
+.table tbody tr:hover { background: #252526; }
+
+.expandedApiCell {
+  padding: 12px 16px !important;
+  background: #161616;
+}
+
+.apiEmpty {
+  color: #555;
+  text-align: center;
+  padding: 40px;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 12px;
+}
+
+.apiEmpty code {
+  display: block;
+  margin-top: 8px;
+  color: #f59e0b;
+}
+
+.muted {
+  color: #666;
+}
