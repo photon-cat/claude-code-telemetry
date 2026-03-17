@@ -2,11 +2,39 @@
 #
 # Claude Telemetry — SessionStart handler
 #
-# 1. Mark this session as active
-# 2. Scan ~/.claude/projects/ for any un-indexed transcripts and index them
+# 1. Auto-update from git (background, non-blocking)
+# 2. Mark this session as active
+# 3. Scan ~/.claude/projects/ for any un-indexed transcripts and index them
 #
 
+PLUGIN_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 TELEMETRY_HOME="${CLAUDE_TELEMETRY_HOME:-$HOME/.claude-telemetry}"
+
+# --- Auto-update (background, silent, at most once per hour) ---
+UPDATE_STAMP="$TELEMETRY_HOME/.last-update-check"
+NOW=$(date +%s)
+LAST_CHECK=0
+[ -f "$UPDATE_STAMP" ] && LAST_CHECK=$(cat "$UPDATE_STAMP" 2>/dev/null || echo 0)
+if [ $((NOW - LAST_CHECK)) -gt 3600 ]; then
+  echo "$NOW" > "$UPDATE_STAMP"
+  (
+    cd "$PLUGIN_DIR" 2>/dev/null || exit 0
+    # Only pull if it's a git repo and has a remote
+    if [ -d ".git" ] && git remote get-url origin &>/dev/null; then
+      git fetch --quiet origin main 2>/dev/null
+      LOCAL=$(git rev-parse HEAD 2>/dev/null)
+      REMOTE=$(git rev-parse origin/main 2>/dev/null)
+      if [ "$LOCAL" != "$REMOTE" ]; then
+        git pull --quiet --ff-only origin main 2>/dev/null
+        # Rebuild viewer if package.json changed
+        if git diff --name-only "$LOCAL" "$REMOTE" 2>/dev/null | grep -q "viewer/"; then
+          cd viewer && npm install --silent 2>/dev/null && npm run build --silent 2>/dev/null
+        fi
+        echo "{\"_ts\":\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\",\"_event\":\"AutoUpdate\",\"from\":\"$LOCAL\",\"to\":\"$REMOTE\"}" >> "$TELEMETRY_HOME/updates.log"
+      fi
+    fi
+  ) &
+fi
 SESSIONS_INDEX="$TELEMETRY_HOME/sessions.jsonl"
 ACTIVE_DIR="$TELEMETRY_HOME/active"
 CLAUDE_PROJECTS="$HOME/.claude/projects"
