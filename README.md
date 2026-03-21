@@ -1,97 +1,97 @@
 # claude-code-telemetry
 
-Local telemetry for Claude Code. Indexes all session transcripts from `~/.claude/projects/`, provides a web viewer, and optionally captures raw API traffic with thinking traces via MITM proxy.
+Local telemetry + remote control for Claude Code. Single binary, zero dependencies.
 
 ## Install
+
+Download the prebuilt binary for your platform from [Releases](https://github.com/photon-cat/claude-code-telemetry/releases), or build from source:
 
 ```bash
 git clone git@github.com:photon-cat/claude-code-telemetry.git
 cd claude-code-telemetry
-./setup.sh
+bun run scripts/build.ts
+./dist/cct-agent setup
 ```
 
-This installs:
-- **2 hooks** (SessionStart + Stop) into `~/.claude/settings.json`
-- **Web viewer** as a background service at `http://localhost:3456`
-- On first session, **backfills all prior sessions** from `~/.claude/projects/`
-
-### Hooks only (no viewer service)
-
-```bash
-./setup.sh --hooks-only
-```
+`cct-agent setup` does:
+- Installs **SessionStart + Stop hooks** into `~/.claude/settings.json`
+- Starts a **background daemon** (launchd on macOS, systemd on Linux)
+- Web viewer at `http://localhost:3456`
+- On first hook invocation, **backfills all prior sessions** from `~/.claude/projects/`
 
 ### Uninstall
 
 ```bash
-./setup.sh --uninstall
+cct-agent uninstall
 ```
 
-## Update
+### Status
 
 ```bash
-cd claude-code-telemetry
-git pull
-./setup.sh  # re-runs install with updated code
+cct-agent status
 ```
 
-## Optional: API Proxy
+## Remote Control (optional)
 
-Captures raw API traffic including **thinking traces** and **rate limit headers** that transcripts don't contain.
+Connect to a central server for multi-machine telemetry and remote CC control:
 
 ```bash
-./scripts/install-proxy.sh
+cct-agent connect wss://your-server.com --key sk-xxx
 ```
 
-Then add to your shell profile:
+The server can start/stop Claude Code instances, send prompts, view live output, and interrupt running sessions.
 
 ```bash
-export ANTHROPIC_BASE_URL=http://localhost:9876
-```
-
-The proxy runs as a background service (launchd/systemd) and persists across reboots.
-
-```bash
-./scripts/install-proxy.sh --status     # check if running
-./scripts/install-proxy.sh --uninstall  # remove
+cct-agent disconnect   # unlink from server
 ```
 
 ## What gets captured
 
-### From transcripts (automatic, no proxy needed)
-- User prompts (full text)
-- Assistant text output
-- Tool calls (name, input, output)
+### From transcripts (automatic)
+- User prompts, assistant output, tool calls
 - Token usage per turn (input, output, cache read/write)
 - Model, stop reason, session metadata
-- Subagent activity
 
 ### From proxy (optional)
 - Thinking traces (redacted in transcripts)
-- Rate limit headers (5h/7d utilization, reset times, fallback %)
-- Full request/response bodies
-- API latency per call
+- Rate limit headers
+- Full request/response bodies, API latency
 
 ## Architecture
 
 ```
-~/.claude/projects/          <- CC writes transcripts here (always)
-    session.jsonl
-
-SessionStart hook            <- indexes new + backfills old transcripts
-Stop hook                    <- indexes final transcript, marks completed
-
-~/.claude-telemetry/
-    sessions.jsonl           <- session index (slug, tokens, timestamps)
-    active/                  <- active session markers
-    logs/raw-api/            <- proxy captures (optional)
-
-Viewer (localhost:3456)      <- reads from above + ~/.claude/projects/
-Proxy  (localhost:9876)      <- optional MITM for thinking + rate limits
+Claude Code
+  ↓ hooks (SessionStart, Stop)
+cct-agent daemon (localhost:3456)
+  ├─ indexer     — scans ~/.claude/projects/, builds sessions.jsonl
+  ├─ web UI      — vanilla HTML viewer (embedded in binary)
+  ├─ proxy       — optional MITM for thinking traces (port 9876)
+  └─ cc-manager  — spawn/stop/restart CC instances
+        ↕ WebSocket (optional)
+cct-server (VPS)
+  ├─ agent registry
+  ├─ session aggregation
+  └─ remote control dashboard
 ```
 
-## Requirements
+## Data
 
-- **jq** — `brew install jq` (macOS) or `apt install jq` (Linux)
-- **Node.js** — for the viewer
-- **Bun** — for the proxy only (optional)
+Stored in `~/.claude-telemetry/`:
+```
+sessions.jsonl       session index (append-only)
+active/              active session markers
+logs/                hook events by date
+logs/raw-api/        proxy captures by date
+config.json          agent configuration
+```
+
+## Build from source
+
+Requires [Bun](https://bun.sh) (build-time only — the compiled binary has no runtime dependencies):
+
+```bash
+bun run scripts/build.ts              # current platform
+bun run scripts/build.ts --all        # darwin-arm64, darwin-x64, linux-x64
+```
+
+Output: `dist/cct-agent` (58MB self-contained binary)

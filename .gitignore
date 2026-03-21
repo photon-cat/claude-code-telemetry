@@ -4,3 +4,5 @@ viewer/.next/
 viewer/node_modules/
 *.log
 .DS_Store
+dist/
+src/generated/
